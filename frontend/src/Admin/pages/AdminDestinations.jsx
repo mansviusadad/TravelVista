@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import AdminLayout from "../layout/AdminLayout";
+import API_URL from "../../config/api";
 import {
   Plus,
   Search,
@@ -30,7 +31,7 @@ function AdminDestinations() {
   const fetchDestinations = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/destinations"
+        `${API_URL}/api/destinations`
       );
 
       if (!response.ok) {
@@ -93,9 +94,8 @@ function AdminDestinations() {
 
     try {
       const url = editId
-        ? `http://localhost:5000/api/destinations/${editId}`
-        : "http://localhost:5000/api/destinations";
-
+        ? `${API_URL}/api/destinations/${editId}`
+        : `${API_URL}/api/destinations`
       const response = await fetch(url, {
         method: editId ? "PUT" : "POST",
         headers: {
@@ -148,7 +148,7 @@ function AdminDestinations() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/destinations/${id}`,
+       `${API_URL}/api/destinations/${id}`,
         {
           method: "DELETE",
         }

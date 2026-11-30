@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import API_URL from "../config/api";
 
 function Destination() {
 
@@ -9,7 +10,7 @@ function Destination() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/destinations")
+        fetch(`${API_URL}/api/destinations`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Failed to fetch destinations");

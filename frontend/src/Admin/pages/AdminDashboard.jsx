@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AdminLayout from "../layout/AdminLayout";
+import API_URL from "../../config/api";
 import {
   Users,
   Ticket,
@@ -38,12 +39,12 @@ function AdminDashboard() {
         }
 
         const urls = [
-          "http://localhost:5000/api/users",
-          "http://localhost:5000/api/bookings",
-          "http://localhost:5000/api/destinations",
-          "http://localhost:5000/api/packages",
-          "http://localhost:5000/api/reviews",
-          "http://localhost:5000/api/contacts",
+          `${API_URL}/api/users`,
+          '${API_URL}/api/bookings',
+          '${API_URL}/api/destinations',
+          '${API_URL}/api/packages',
+          '${API_URL}/api/reviews',
+          '	${API_URL}/api/contacts',
         ];
 
         const responses = await Promise.all(

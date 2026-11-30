@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import AdminLayout from "../layout/AdminLayout";
+import API_URL from "../../config/api";
 
 function AdminReviews() {
 
@@ -9,7 +10,7 @@ function AdminReviews() {
 
     const fetchReviews = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/reviews");
+            const response = await fetch(`${API_URL}/api/reviews`);
             const data = await response.json();
 
             if (response.ok) {
@@ -33,7 +34,7 @@ function AdminReviews() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/reviews/${id}`,
+                `${API_URL}/api/reviews/${id}`,
                 { method: "DELETE" }
             );
 

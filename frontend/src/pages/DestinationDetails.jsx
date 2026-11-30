@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import API_URL from "../config/api";
 
 function DestinationDetails() {
 
@@ -11,7 +12,7 @@ function DestinationDetails() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/destinations")
+        fetch(`${API_URL}/api/destinations`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Failed to fetch destinations");

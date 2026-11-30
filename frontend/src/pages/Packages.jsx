@@ -1,13 +1,13 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
+import API_URL from "../config/api";
 function Packages() {
     const [destinations, setDestinations] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/packages")
+        fetch(`${API_URL}/api/packages`)
             .then((res) => res.json())
             .then((data) => {
                 setDestinations(data);

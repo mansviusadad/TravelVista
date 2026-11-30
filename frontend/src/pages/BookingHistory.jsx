@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import API_URL from "../config/api";
 
 function BookingHistory() {
 
@@ -9,7 +10,7 @@ function BookingHistory() {
     useEffect(() => {
         const token = localStorage.getItem("token");
 
-        fetch("http://localhost:5000/api/bookings", {
+        fetch(`${API_URL}/api/bookings`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }

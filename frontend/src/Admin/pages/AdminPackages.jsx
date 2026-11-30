@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import AdminLayout from "../layout/AdminLayout";
+import API_URL from "../../config/api";
 import {
   Plus,
   Search,
@@ -11,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/packages";
+const PACKAGES_API = `${API_URL}/api/packages`;
 
 function AdminPackages() {
   const [showForm, setShowForm] = useState(false);
@@ -34,7 +35,7 @@ function AdminPackages() {
     try {
       setLoading(true);
 
-      const response = await fetch(API_URL);
+      const response = await fetch(PACKAGES_API);
 
       if (!response.ok) {
         throw new Error("Unable to fetch packages");
@@ -88,8 +89,8 @@ function AdminPackages() {
       };
 
       const url = editId
-        ? `${API_URL}/${editId}`
-        : API_URL;
+        ? `${PACKAGES_API}/${editId}`
+        : PACKAGES_API;
 
       const method = editId ? "PUT" : "POST";
 
@@ -146,7 +147,7 @@ function AdminPackages() {
     if (!confirmDelete) return;
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await fetch(`${PACKAGES_API}/${id}`, {
         method: "DELETE",
       });
 

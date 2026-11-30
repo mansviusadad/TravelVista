@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import AdminLayout from "../layout/AdminLayout";
 import { Search, CalendarDays, Users, MapPin } from "lucide-react";
+import API_URL from "../../config/api";
 
 function AdminBookings() {
   const [bookings, setBookings] = useState([]);
@@ -17,7 +18,7 @@ function AdminBookings() {
         throw new Error("Admin Login Required! Please Login Again.");
       }
 
-      const response = await fetch("http://localhost:5000/api/bookings", {
+      const response = await fetch(`${API_URL}/api/bookings`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -57,7 +58,7 @@ function AdminBookings() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${id}`,
+        `${API_URL}/api/bookings/${id}`,
         {
           method: "PUT",
           headers: {

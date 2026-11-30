@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import AdminLayout from "../layout/AdminLayout";
+import API_URL from "../../config/api";
 
 function AdminContacts() {
 
@@ -9,7 +10,7 @@ function AdminContacts() {
 
     const fetchContacts = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/contacts");
+            const response = await fetch(`${API_URL}/api/contacts`);
             const data = await response.json();
 
             if (response.ok) {
@@ -33,7 +34,7 @@ function AdminContacts() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/contacts/${id}`,
+                `${API_URL}/api/contacts/${id}`,
                 { method: "DELETE" }
             );
 

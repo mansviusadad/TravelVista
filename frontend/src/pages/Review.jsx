@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Star } from "lucide-react";
+import API_URL from "../config/api";
 
 function Review() {
   const [rating, setRating] = useState(0);
@@ -18,7 +19,7 @@ function Review() {
     const fetchDestinations = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/destinations"
+          `${API_URL}/api/destinations`
         );
 
         const data = await response.json();
@@ -62,7 +63,7 @@ function Review() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/reviews",
+       `${API_URL}/api/reviews`,
         {
           method: "POST",
           headers: {

@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
+import API_URL from "../config/api";
 
 function Booking() {
     const { id } = useParams();
@@ -25,9 +26,8 @@ function Booking() {
         }
 
         const apiUrl = type === "destination"
-            ? "http://localhost:5000/api/destinations"
-            : "http://localhost:5000/api/packages";
-
+            ? `${API_URL}/api/destinations`
+            : `${API_URL}/api/packages`;
         const fetchData = async () => {
             try {
                 setLoading(true);
@@ -92,7 +92,7 @@ function Booking() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/api/bookings",
+               `${API_URL}/api/bookings`,
                 {
                     method: "POST",
                     headers: {

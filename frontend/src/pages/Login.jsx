@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { FaEye, FaEyeSlash, FaPlane } from "react-icons/fa";
+import API_URL from "../config/api";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -15,7 +16,7 @@ function Login() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/users/login",
+                `${API_URL}/api/users/login`,
                 {
                     method: "POST",
                     headers: {
