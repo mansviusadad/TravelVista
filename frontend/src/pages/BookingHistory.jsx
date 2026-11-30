@@ -1,0 +1,91 @@
+
+import { useState, useEffect } from "react";
+
+function BookingHistory() {
+
+    const [bookings, setBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+
+        fetch("http://localhost:5000/api/bookings", {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Unable to Load Bookings");
+                }
+                return res.json();
+            })
+            .then(data => setBookings(data))
+            .catch(error => {
+                console.log(error);
+            })
+            .finally(() => setLoading(false));
+
+    }, []);
+
+    if (loading) {
+        return <p className="text-center py-20">Loading Bookings...</p>;
+    }
+
+    return (
+        <div className="max-w-6xl mx-auto px-5 py-16">
+
+            <h1 className="text-3xl font-bold text-center mb-10">
+                My Booking History
+            </h1>
+
+            {bookings.length === 0 ? (
+                <p className="text-center text-gray-500">
+                    No Bookings Found
+                </p>
+            ) : (
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    {bookings.map(booking => (
+
+                        <div
+                            key={booking._id}
+                            className="bg-white shadow-lg rounded-xl p-6"
+                        >
+
+                            <h2 className="text-xl font-bold text-orange-500 mb-3">
+                                {booking.destination?.name || "Destination"}
+                            </h2>
+
+                            <p>Customer: {booking.customerName}</p>
+                            <p>Email: {booking.email}</p>
+
+                            <p>
+                                Travel Date:{" "}
+                                {new Date(booking.travelDate).toLocaleDateString()}
+                            </p>
+
+                            <p>Persons: {booking.persons}</p>
+
+                            <p className="font-bold text-lg mt-3">
+                                Total Price: ₹{booking.totalPrice}
+                            </p>
+
+                            <p className="mt-2">
+                                Status: {booking.status}
+                            </p>
+
+                        </div>
+
+                    ))}
+
+                </div>
+
+            )}
+
+        </div>
+    );
+}
+
+export default BookingHistory;
