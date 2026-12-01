@@ -10,7 +10,7 @@ function Destination() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch(`${API_URL}/api/destinations`)
+        fetch (`${API_URL}/api/destinations`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Failed to fetch destinations");

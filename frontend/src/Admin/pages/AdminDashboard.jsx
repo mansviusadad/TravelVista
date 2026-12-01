@@ -30,7 +30,7 @@ function AdminDashboard() {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const token = localStorage.getItem("adminToken");
+        const token = sessionStorage.getItem("adminToken");
 
         // Check Admin Login
         if (!token) {
@@ -39,14 +39,13 @@ function AdminDashboard() {
         }
 
         const urls = [
-          `${API_URL}/api/users`,
-          '${API_URL}/api/bookings',
-          '${API_URL}/api/destinations',
-          '${API_URL}/api/packages',
-          '${API_URL}/api/reviews',
-          '	${API_URL}/api/contacts',
-        ];
-
+    `${API_URL}/api/users`,
+    `${API_URL}/api/bookings`,
+    `${API_URL}/api/destinations`,
+    `${API_URL}/api/packages`,
+    `${API_URL}/api/reviews`,
+    `${API_URL}/api/contacts`,
+];
         const responses = await Promise.all(
           urls.map((url) =>
             fetch(url, {
@@ -59,7 +58,7 @@ function AdminDashboard() {
 
         // Check whether token is valid
         if (responses.some((response) => response.status === 401 || response.status === 403)) {
-          localStorage.removeItem("adminToken");
+          sessionStorage.removeItem("adminToken");
           navigate("/admin/login", { replace: true });
           return;
         }
