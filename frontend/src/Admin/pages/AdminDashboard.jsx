@@ -39,12 +39,12 @@ function AdminDashboard() {
         }
 
         const urls = [
-    `${API_URL}/api/users`,
-    `${API_URL}/api/bookings`,
-    `${API_URL}/api/destinations`,
-    `${API_URL}/api/packages`,
-    `${API_URL}/api/reviews`,
-    `${API_URL}/api/contacts`,
+        `${API_URL}/api/users`,
+        `${API_URL}/api/bookings`,
+        `${API_URL}/api/destinations`,
+        `${API_URL}/api/packages`,
+        `${API_URL}/api/reviews`,
+        `${API_URL}/api/contacts`,
 ];
         const responses = await Promise.all(
           urls.map((url) =>

@@ -12,7 +12,7 @@ function AdminBookings() {
   // Fetch All Bookings
   const fetchBookings = async () => {
     try {
-      const token = localStorage.getItem("adminToken");
+      const token = sessionStorage.getItem("adminToken");
 
       if (!token) {
         throw new Error("Admin Login Required! Please Login Again.");
@@ -51,7 +51,7 @@ function AdminBookings() {
   // Update Booking Status
   const handleStatusChange = async (id, status) => {
     try {
-      const token = localStorage.getItem("adminToken");
+      const token = sessionStorage.getItem("adminToken");
 
       if (!token) {
         throw new Error("Admin Login Required!");
