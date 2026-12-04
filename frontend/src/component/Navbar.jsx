@@ -32,16 +32,14 @@ function Navbar() {
         };
 
         window.addEventListener("userLogin", updateUser);
-        window.addEventListener("adminLogin", updateUser);
 
         return () => {
             window.removeEventListener("userLogin", updateUser);
-            window.removeEventListener("adminLogin", updateUser);
         };
     }, []);
 
-    // Check Client Login
-    const isClient = user?.role === "client";
+    // Check User Role
+    const isClient = user?.role === "user";
 
     // Logout Function
     const handleLogout = () => {
@@ -52,9 +50,11 @@ function Navbar() {
         setMenuOpen(false);
 
         alert("Logout Successful!");
-        navigate("/");
+
+        navigate("/", { replace: true });
     };
 
+    // Navbar Links
     const links = [
         { name: 'Home', to: '/' },
         { name: 'About Us', to: '/about' },
@@ -63,11 +63,13 @@ function Navbar() {
         { name: 'Contact', to: '/contact' }
     ];
 
+    // Search Function
     const handleSearch = (e) => {
         e.preventDefault();
         console.log('Search:', search);
     };
 
+    // Render Links
     const renderLink = (link, mobile = false) => {
         const className = mobile
             ? "text-center font-semibold text-gray-700 hover:text-[#E88A38] transition"
@@ -94,9 +96,11 @@ function Navbar() {
 
             {/* TOP BAR */}
             <div className="hidden md:block bg-[#29205B] text-white py-2">
+
                 <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
 
                     <div className="flex items-center gap-7 text-xs">
+
                         <span className="flex items-center gap-2">
                             <FaEnvelope className="text-[#E88A38]" />
                             hello@travelvista.com
@@ -106,15 +110,19 @@ function Navbar() {
                             <FaPhoneAlt className="text-[#E88A38]" />
                             +91 98765 43210
                         </span>
+
                     </div>
 
                     <div className="flex items-center gap-5">
+
                         <FaFacebookF className="cursor-pointer hover:text-[#E88A38]" />
+
                         <FaInstagram className="cursor-pointer hover:text-[#E88A38]" />
 
                         <span className="text-xs text-purple-200">
                             Explore the World 🌍
                         </span>
+
                     </div>
 
                 </div>
@@ -125,18 +133,22 @@ function Navbar() {
 
                 <div className="w-full px-5 lg:px-8">
 
-                    <div className="grid grid-cols-[1fr_auto_1fr] items-center min-h-20 gap-4">
+                    {/* UPDATED FLEX CONTAINER */}
+                    <div className="flex items-center justify-between w-full min-h-20 gap-4">
 
                         {/* LOGO */}
                         <Link
                             to="/"
-                            className="flex items-center gap-3 justify-self-start shrink-0"
+                            onClick={() => setMenuOpen(false)}
+                            className="flex items-center gap-3 shrink-0"
                         >
+
                             <div className="bg-[#29205B] text-white p-3 rounded-xl">
                                 <FaPlane className="text-2xl" />
                             </div>
 
                             <div>
+
                                 <h1 className="text-2xl font-extrabold text-[#29205B]">
                                     Travel<span className="text-[#E88A38]">Vista</span>
                                 </h1>
@@ -144,7 +156,9 @@ function Navbar() {
                                 <p className="text-[9px] tracking-[3px] text-gray-500 font-semibold">
                                     DISCOVER YOUR WORLD
                                 </p>
+
                             </div>
+
                         </Link>
 
                         {/* DESKTOP MENU */}
@@ -152,7 +166,7 @@ function Navbar() {
 
                             {links.map((link) => renderLink(link))}
 
-                            {/* Only Client Can See */}
+                            {/* USER LINKS */}
                             {isClient && (
                                 <>
                                     <Link
@@ -160,6 +174,7 @@ function Navbar() {
                                         className="relative whitespace-nowrap text-sm font-semibold text-gray-700 hover:text-[#E88A38] transition group"
                                     >
                                         Booking History
+
                                         <span className="absolute left-0 -bottom-2 w-0 h-0.5 bg-[#E88A38] group-hover:w-full transition-all duration-300"></span>
                                     </Link>
 
@@ -177,10 +192,12 @@ function Navbar() {
                         {/* SEARCH + LOGIN / LOGOUT */}
                         <div className="hidden xl:flex items-center justify-self-end gap-3">
 
+                            {/* SEARCH */}
                             <form
                                 onSubmit={handleSearch}
                                 className="flex items-center w-40 h-11 px-3 bg-gray-50 border border-gray-200 rounded-xl focus-within:border-[#E88A38]"
                             >
+
                                 <FaSearch className="text-gray-400 text-sm shrink-0" />
 
                                 <input
@@ -190,11 +207,14 @@ function Navbar() {
                                     placeholder="Search..."
                                     className="w-full min-w-0 ml-2 bg-transparent outline-none text-sm"
                                 />
+
                             </form>
 
-                            {/* Client: Greeting + Logout */}
+                            {/* USER LOGIN */}
                             {isClient ? (
+
                                 <div className="flex items-center gap-3">
+
                                     <span className="whitespace-nowrap font-semibold text-[#29205B]">
                                         Hi, {user.name}
                                     </span>
@@ -205,9 +225,12 @@ function Navbar() {
                                     >
                                         Logout
                                     </button>
+
                                 </div>
+
                             ) : (
-                                /* Admin / Guest: Login + Register */
+
+                                /* ADMIN / GUEST */
                                 <>
                                     <Link
                                         to="/login"
@@ -224,14 +247,15 @@ function Navbar() {
                                         <FaArrowRight className="text-xs" />
                                     </Link>
                                 </>
+
                             )}
 
                         </div>
 
-                        {/* MOBILE TOGGLE */}
+                        {/* UPDATED MOBILE TOGGLE */}
                         <button
                             type="button"
-                            className="xl:hidden justify-self-end text-2xl text-[#29205B] p-2"
+                            className="xl:hidden ml-auto shrink-0 flex items-center justify-center text-2xl text-[#29205B] p-2"
                             onClick={() => setMenuOpen(!menuOpen)}
                             aria-label="Toggle navigation"
                             aria-expanded={menuOpen}
@@ -243,14 +267,17 @@ function Navbar() {
 
                     {/* MOBILE MENU */}
                     {menuOpen && (
+
                         <div className="xl:hidden border-t border-gray-200 py-6">
 
                             <div className="flex flex-col items-center gap-5">
 
+                                {/* MOBILE SEARCH */}
                                 <form
                                     onSubmit={handleSearch}
                                     className="flex items-center w-full max-w-sm h-12 px-4 bg-gray-50 border border-gray-200 rounded-xl"
                                 >
+
                                     <FaSearch className="text-gray-400" />
 
                                     <input
@@ -260,11 +287,13 @@ function Navbar() {
                                         placeholder="Search destinations..."
                                         className="w-full ml-3 bg-transparent outline-none text-sm"
                                     />
+
                                 </form>
 
+                                {/* NAVIGATION LINKS */}
                                 {links.map((link) => renderLink(link, true))}
 
-                                {/* Only Client Can See */}
+                                {/* USER LINKS */}
                                 {isClient && (
                                     <>
                                         <Link
@@ -285,8 +314,9 @@ function Navbar() {
                                     </>
                                 )}
 
-                                {/* Client: Greeting + Logout */}
+                                {/* USER GREETING + LOGOUT */}
                                 {isClient ? (
+
                                     <>
                                         <p className="font-semibold text-[#29205B]">
                                             Welcome, {user.name}
@@ -299,8 +329,10 @@ function Navbar() {
                                             Logout
                                         </button>
                                     </>
+
                                 ) : (
-                                    /* Admin / Guest: Login + Register */
+
+                                    /* ADMIN / GUEST */
                                     <>
                                         <Link
                                             to="/login"
@@ -319,13 +351,17 @@ function Navbar() {
                                             <FaArrowRight className="text-xs" />
                                         </Link>
                                     </>
+
                                 )}
 
                             </div>
+
                         </div>
+
                     )}
 
                 </div>
+
             </nav>
 
         </header>

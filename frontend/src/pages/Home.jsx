@@ -358,20 +358,14 @@ function Home() {
                         {[
                             {
                                 name: "Maldives Escape",
-                                duration: "5 Days / 4 Nights",
-                                price: "₹25,000",
                                 image: "/images/maldives.jpg"
                             },
                             {
                                 name: "Manali Adventure",
-                                duration: "4 Days / 3 Nights",
-                                price: "₹15,000",
                                 image: "/images/manali.jpg"
                             },
                             {
                                 name: "Royal Rajasthan",
-                                duration: "6 Days / 5 Nights",
-                                price: "₹20,000",
                                 image: "/images/rajasthan.jpg"
                             }
                         ].map((item, index) => (
@@ -396,18 +390,6 @@ function Home() {
                                         {item.duration}
                                     </p>
 
-                                    <div className="flex justify-between items-center mt-6">
-                                        <div>
-                                            <p className="text-gray-400 text-xs">Starting from</p>
-                                            <h4 className="text-2xl font-extrabold text-[#E88A38]">
-                                                {item.price}
-                                            </h4>
-                                        </div>
-
-                                        <button className="bg-[#29205B] text-white px-5 py-3 rounded-full font-semibold hover:bg-[#E88A38] transition-all duration-300">
-                                            Book Now
-                                        </button>
-                                    </div>
                                 </div>
                             </div>
                         ))}

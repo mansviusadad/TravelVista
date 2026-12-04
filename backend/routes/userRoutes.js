@@ -42,7 +42,8 @@ router.post("/signup", async (req, res) => {
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                role: user.role
             }
         });
 
@@ -58,7 +59,6 @@ router.post("/signup", async (req, res) => {
 router.get("/", async (req, res) => {
     try {
         const users = await User.find().select("-password");
-
         res.status(200).json(users);
 
     } catch (error) {
@@ -69,7 +69,7 @@ router.get("/", async (req, res) => {
 });
 
 
-// Common Login (Client + Admin)
+// Common Login (User + Admin)
 router.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -108,12 +108,11 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        // Client Login
+        // Normal User Login
         const user = await User.findOne({
             email: normalizedEmail
         });
 
-        // User Not Registered
         if (!user) {
             return res.status(404).json({
                 code: "USER_NOT_REGISTERED",
@@ -127,6 +126,7 @@ router.post("/login", async (req, res) => {
             enteredPassword,
             user.password
         );
+
         if (!isMatch) {
             return res.status(400).json({
                 message: "Invalid Password"
@@ -135,21 +135,21 @@ router.post("/login", async (req, res) => {
 
         const token = jwt.sign(
             {
-                id: user._id,
-                role: "client"
+                id: user._id.toString(),
+                role: user.role
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
 
         res.status(200).json({
-            message: "Client Login Successful",
+            message: "User Login Successful",
             token,
             user: {
                 id: user._id,
                 name: user.name,
                 email: user.email,
-                role: "client"
+                role: user.role
             }
         });
 

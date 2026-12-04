@@ -18,7 +18,10 @@ const verifyToken = (req, res, next) => {
 
         const token = authHeader.split(" ")[1];
 
-        req.user = jwt.verify(token, process.env.JWT_SECRET);
+        req.user = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
 
         console.log("Logged In User:", req.user);
 
@@ -31,15 +34,19 @@ const verifyToken = (req, res, next) => {
     }
 };
 
+
 // Add New Booking
 router.post("/", verifyToken, async (req, res) => {
     try {
+
         console.log("BOOKING BODY:", req.body);
         console.log("DESTINATION:", req.body.destination);
         console.log("PACKAGE:", req.body.package);
-        if (req.user.role !== "client") {
+
+        // Only Normal Users Can Book
+        if (req.user.role !== "user") {
             return res.status(403).json({
-                message: "Only Clients Can Book"
+                message: "Only Users Can Book"
             });
         }
 
@@ -60,6 +67,7 @@ router.post("/", verifyToken, async (req, res) => {
             });
         }
 
+        // Create Booking
         const booking = await Booking.create({
             user: req.user.id,
             destination: destination || undefined,
@@ -77,42 +85,62 @@ router.post("/", verifyToken, async (req, res) => {
         });
 
     } catch (error) {
+
         res.status(500).json({
             message: error.message
         });
+
     }
 });
+
 
 // Get Bookings
 router.get("/", verifyToken, async (req, res) => {
     try {
+
         let bookings;
 
         if (req.user.role === "admin") {
+
+            // Admin Can See All Bookings
             bookings = await Booking.find()
                 .populate("destination")
                 .populate("package")
                 .populate("user", "name email");
-        } else {
+
+        } else if (req.user.role === "user") {
+
+            // User Can See Only Own Bookings
             bookings = await Booking.find({
                 user: req.user.id
             })
                 .populate("destination")
                 .populate("package");
+
+        } else {
+
+            return res.status(403).json({
+                message: "Access Denied"
+            });
+
         }
 
         res.status(200).json(bookings);
 
     } catch (error) {
+
         res.status(500).json({
             message: error.message
         });
+
     }
 });
+
 
 // Update Booking Status (Admin Only)
 router.put("/:id", verifyToken, async (req, res) => {
     try {
+
         if (req.user.role !== "admin") {
             return res.status(403).json({
                 message: "Admin Access Only"
@@ -121,8 +149,13 @@ router.put("/:id", verifyToken, async (req, res) => {
 
         const booking = await Booking.findByIdAndUpdate(
             req.params.id,
-            { status: req.body.status },
-            { new: true, runValidators: true }
+            {
+                status: req.body.status
+            },
+            {
+                new: true,
+                runValidators: true
+            }
         );
 
         if (!booking) {
@@ -137,9 +170,11 @@ router.put("/:id", verifyToken, async (req, res) => {
         });
 
     } catch (error) {
+
         res.status(500).json({
             message: error.message
         });
+
     }
 });
 
