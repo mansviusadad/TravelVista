@@ -8,29 +8,42 @@ function BookingHistory() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const token = localStorage.getItem("token");
+        const fetchBookings = async () => {
+            try {
+                const token = localStorage.getItem("token");
 
-        fetch(`${API_URL}/api/bookings`, {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        })
-            .then(res => {
-                if (!res.ok) {
+                const response = await fetch(`${API_URL}/api/bookings`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
                     throw new Error("Unable to Load Bookings");
                 }
-                return res.json();
-            })
-            .then(data => setBookings(data))
-            .catch(error => {
-                console.log(error);
-            })
-            .finally(() => setLoading(false));
 
+                const data = await response.json();
+
+                setBookings(Array.isArray(data) ? data : []);
+
+            } catch (error) {
+                console.error("Booking History Error:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchBookings();
     }, []);
 
     if (loading) {
-        return <p className="text-center py-20">Loading Bookings...</p>;
+        return (
+            <p className="text-center py-20">
+                Loading Bookings...
+            </p>
+        );
     }
 
     return (
@@ -41,45 +54,64 @@ function BookingHistory() {
             </h1>
 
             {bookings.length === 0 ? (
+
                 <p className="text-center text-gray-500">
                     No Bookings Found
                 </p>
+
             ) : (
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                    {bookings.map(booking => (
+                    {bookings.map((booking) => {
 
-                        <div
-                            key={booking._id}
-                            className="bg-white shadow-lg rounded-xl p-6"
-                        >
+                        const bookingName =
+                            booking.package?.name ||
+                            booking.destination?.name ||
+                            "Booking";
 
-                            <h2 className="text-xl font-bold text-orange-500 mb-3">
-                                {booking.destination?.name || "Destination"}
-                            </h2>
+                        return (
 
-                            <p>Customer: {booking.customerName}</p>
-                            <p>Email: {booking.email}</p>
+                            <div
+                                key={booking._id}
+                                className="bg-white shadow-lg rounded-xl p-6"
+                            >
 
-                            <p>
-                                Travel Date:{" "}
-                                {new Date(booking.travelDate).toLocaleDateString()}
-                            </p>
+                                <h2 className="text-xl font-bold text-orange-500 mb-3">
+                                    {bookingName}
+                                </h2>
 
-                            <p>Persons: {booking.persons}</p>
+                                <p>
+                                    Customer: {booking.customerName}
+                                </p>
 
-                            <p className="font-bold text-lg mt-3">
-                                Total Price: ₹{booking.totalPrice}
-                            </p>
+                                <p>
+                                    Email: {booking.email}
+                                </p>
 
-                            <p className="mt-2">
-                                Status: {booking.status}
-                            </p>
+                                <p>
+                                    Travel Date:{" "}
+                                    {booking.travelDate
+                                        ? new Date(booking.travelDate).toLocaleDateString()
+                                        : "N/A"}
+                                </p>
 
-                        </div>
+                                <p>
+                                    Persons: {booking.persons}
+                                </p>
 
-                    ))}
+                                <p className="font-bold text-lg mt-3">
+                                    Total Price: ₹{booking.totalPrice}
+                                </p>
+
+                                <p className="mt-2">
+                                    Status: {booking.status}
+                                </p>
+
+                            </div>
+
+                        );
+                    })}
 
                 </div>
 
