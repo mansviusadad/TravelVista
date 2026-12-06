@@ -8,9 +8,19 @@ function BookingHistory() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+
         const fetchBookings = async () => {
+
             try {
-                const token = localStorage.getItem("token");
+
+                // Get Token From Current Tab Session
+                const token = sessionStorage.getItem("token");
+
+                if (!token) {
+                    console.log("User token not found!");
+                    setBookings([]);
+                    return;
+                }
 
                 const response = await fetch(`${API_URL}/api/bookings`, {
                     method: "GET",
@@ -29,13 +39,19 @@ function BookingHistory() {
                 setBookings(Array.isArray(data) ? data : []);
 
             } catch (error) {
+
                 console.error("Booking History Error:", error);
+
             } finally {
+
                 setLoading(false);
+
             }
+
         };
 
         fetchBookings();
+
     }, []);
 
     if (loading) {
@@ -47,6 +63,7 @@ function BookingHistory() {
     }
 
     return (
+
         <div className="max-w-6xl mx-auto px-5 py-16">
 
             <h1 className="text-3xl font-bold text-center mb-10">
@@ -111,6 +128,7 @@ function BookingHistory() {
                             </div>
 
                         );
+
                     })}
 
                 </div>
@@ -118,7 +136,9 @@ function BookingHistory() {
             )}
 
         </div>
+
     );
+
 }
 
 export default BookingHistory;
