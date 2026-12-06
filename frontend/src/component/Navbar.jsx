@@ -19,23 +19,28 @@ function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [search, setSearch] = useState('');
 
+    // Get User From Current Tab Session
     const [user, setUser] = useState(() => {
-        return JSON.parse(localStorage.getItem("user") || "null");
+        return JSON.parse(sessionStorage.getItem("user") || "null");
     });
 
     const navigate = useNavigate();
 
-    // Update user after login
+    // Update User After Login / Logout
     useEffect(() => {
+
         const updateUser = () => {
-            setUser(JSON.parse(localStorage.getItem("user") || "null"));
+            setUser(JSON.parse(sessionStorage.getItem("user") || "null"));
         };
 
         window.addEventListener("userLogin", updateUser);
+        window.addEventListener("userLogout", updateUser);
 
         return () => {
             window.removeEventListener("userLogin", updateUser);
+            window.removeEventListener("userLogout", updateUser);
         };
+
     }, []);
 
     // Check User Role
@@ -43,11 +48,14 @@ function Navbar() {
 
     // Logout Function
     const handleLogout = () => {
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
+
+        sessionStorage.removeItem("user");
+        sessionStorage.removeItem("token");
 
         setUser(null);
         setMenuOpen(false);
+
+        window.dispatchEvent(new Event("userLogout"));
 
         alert("Logout Successful!");
 
@@ -71,6 +79,7 @@ function Navbar() {
 
     // Render Links
     const renderLink = (link, mobile = false) => {
+
         const className = mobile
             ? "text-center font-semibold text-gray-700 hover:text-[#E88A38] transition"
             : "relative whitespace-nowrap text-sm font-semibold text-gray-700 hover:text-[#E88A38] transition group";
@@ -133,7 +142,6 @@ function Navbar() {
 
                 <div className="w-full px-5 lg:px-8">
 
-                    {/* UPDATED FLEX CONTAINER */}
                     <div className="flex items-center justify-between w-full min-h-20 gap-4">
 
                         {/* LOGO */}
@@ -252,7 +260,7 @@ function Navbar() {
 
                         </div>
 
-                        {/* UPDATED MOBILE TOGGLE */}
+                        {/* MOBILE TOGGLE */}
                         <button
                             type="button"
                             className="xl:hidden ml-auto shrink-0 flex items-center justify-center text-2xl text-[#29205B] p-2"
@@ -351,7 +359,6 @@ function Navbar() {
                                             <FaArrowRight className="text-xs" />
                                         </Link>
                                     </>
-
                                 )}
 
                             </div>

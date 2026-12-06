@@ -11,8 +11,8 @@ function Review() {
   const [destination, setDestination] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const user = JSON.parse(localStorage.getItem("user") || "null");
-  const token = localStorage.getItem("token");
+  const user = JSON.parse(sessionStorage.getItem("user") || "null");
+  const token = sessionStorage.getItem("token");
 
   // Fetch Destinations
   useEffect(() => {
@@ -63,7 +63,7 @@ function Review() {
       setLoading(true);
 
       const response = await fetch(
-       `${API_URL}/api/reviews`,
+        `${API_URL}/api/reviews`,
         {
           method: "POST",
           headers: {

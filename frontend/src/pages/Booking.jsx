@@ -18,7 +18,7 @@ function Booking() {
     const [persons, setPersons] = useState(1);
 
     useEffect(() => {
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         if (!token) {
             navigate("/login", { replace: true });
@@ -28,6 +28,7 @@ function Booking() {
         const apiUrl = type === "destination"
             ? `${API_URL}/api/destinations`
             : `${API_URL}/api/packages`;
+
         const fetchData = async () => {
             try {
                 setLoading(true);
@@ -69,7 +70,7 @@ function Booking() {
     const handleBooking = async (e) => {
         e.preventDefault();
 
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         if (!token) {
             navigate("/login", { replace: true });
@@ -92,7 +93,7 @@ function Booking() {
             }
 
             const response = await fetch(
-               `${API_URL}/api/bookings`,
+                `${API_URL}/api/bookings`,
                 {
                     method: "POST",
                     headers: {

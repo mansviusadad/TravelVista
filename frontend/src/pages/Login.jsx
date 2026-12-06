@@ -76,12 +76,13 @@ function Login() {
                     sessionStorage.removeItem("adminToken");
                     sessionStorage.removeItem("adminUser");
 
-                    localStorage.setItem(
+                    // Store User Login Data in Session Storage
+                    sessionStorage.setItem(
                         "token",
                         data.token
                     );
 
-                    localStorage.setItem(
+                    sessionStorage.setItem(
                         "user",
                         JSON.stringify(data.user)
                     );

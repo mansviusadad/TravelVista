@@ -30,9 +30,7 @@ function AdminDestinations() {
   // Fetch Destinations
   const fetchDestinations = async () => {
     try {
-      const response = await fetch(
-        `${API_URL}/api/destinations`
-      );
+      const response = await fetch(`${API_URL}/api/destinations`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch destinations");
@@ -90,16 +88,26 @@ function AdminDestinations() {
   // Add / Update Destination
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+      alert("Admin Login Required!");
+      return;
+    }
+
     setSaving(true);
 
     try {
       const url = editId
         ? `${API_URL}/api/destinations/${editId}`
-        : `${API_URL}/api/destinations`
+        : `${API_URL}/api/destinations`;
+
       const response = await fetch(url, {
         method: editId ? "PUT" : "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           ...formData,
@@ -146,11 +154,21 @@ function AdminDestinations() {
 
     if (!confirmDelete) return;
 
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+      alert("Admin Login Required!");
+      return;
+    }
+
     try {
       const response = await fetch(
-       `${API_URL}/api/destinations/${id}`,
+        `${API_URL}/api/destinations/${id}`,
         {
           method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
