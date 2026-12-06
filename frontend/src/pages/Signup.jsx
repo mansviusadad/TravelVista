@@ -15,13 +15,30 @@ function Signup() {
     const handleSignup = async (e) => {
         e.preventDefault();
 
+        // Name Validation
+        const nameRegex = /^[A-Za-z\s]+$/;
+
+        if (!nameRegex.test(name.trim())) {
+            alert("Name should contain only letters and spaces!");
+            return;
+        }
+
+        if (name.trim().length < 2) {
+            alert("Name must contain at least 2 characters!");
+            return;
+        }
+
         try {
             const response = await fetch(`${API_URL}/api/users/signup`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ name, email, password })
+                body: JSON.stringify({
+                    name: name.trim(),
+                    email: email.trim(),
+                    password
+                })
             });
 
             const data = await response.json();
@@ -34,7 +51,6 @@ function Signup() {
                 setPassword("");
                 setShowPassword(false);
 
-                // Redirect to Login Page
                 navigate("/login", { replace: true });
 
             } else {
@@ -120,6 +136,8 @@ function Signup() {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             required
+                            pattern="[A-Za-z ]+"
+                            title="Name should contain only letters and spaces"
                             className="w-full bg-white/15 border border-white/30 rounded-xl px-4 py-3 mb-5 text-white placeholder-purple-100 outline-none focus:border-purple-300 focus:ring-4 focus:ring-purple-300/20 transition"
                         />
 
