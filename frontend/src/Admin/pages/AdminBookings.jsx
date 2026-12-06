@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import AdminLayout from "../layout/AdminLayout";
-import { Search, CalendarDays, Users, MapPin } from "lucide-react";
+import { Search, CalendarDays, Users, MapPin, Package } from "lucide-react";
 import API_URL from "../../config/api";
 
 function AdminBookings() {
@@ -84,26 +84,23 @@ function AdminBookings() {
     }
   };
 
-  // Status Color
-  const getStatusStyle = (status) => {
-    switch (status) {
-      case "Confirmed":
-        return "bg-green-100 text-green-700 border-green-300";
-
-      case "Cancelled":
-        return "bg-red-100 text-red-700 border-red-300";
-
-      default:
-        return "bg-yellow-100 text-yellow-700 border-yellow-300";
-    }
+  // Get Booking Name
+  const getBookingName = (booking) => {
+    return (
+      booking.package?.name ||
+      booking.destination?.name ||
+      "Name Not Available"
+    );
   };
 
   // Search Bookings
-  const filteredBookings = bookings.filter((booking) =>
-    `${booking.customerName} ${booking.email} ${booking.destination?.name || ""}`
+  const filteredBookings = bookings.filter((booking) => {
+    const bookingName = getBookingName(booking);
+
+    return `${booking.customerName || ""} ${booking.email || ""} ${bookingName}`
       .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+      .includes(search.toLowerCase());
+  });
 
   return (
     <AdminLayout>
@@ -112,7 +109,6 @@ function AdminBookings() {
 
         {/* Header */}
         <div className="mb-6 md:mb-8">
-
           <h1 className="text-2xl sm:text-3xl font-bold text-[#29205B]">
             Manage Bookings
           </h1>
@@ -120,12 +116,10 @@ function AdminBookings() {
           <p className="text-gray-500 mt-2 text-sm sm:text-base">
             View and manage all customer bookings.
           </p>
-
         </div>
 
         {/* Total Bookings */}
         <div className="bg-gradient-to-r from-[#E5D8FA] to-[#CDB8F0] rounded-2xl p-4 sm:p-5 mb-6">
-
           <p className="text-[#514078] font-medium">
             Total Bookings
           </p>
@@ -133,12 +127,10 @@ function AdminBookings() {
           <h2 className="text-3xl font-bold text-[#29205B] mt-2">
             {bookings.length}
           </h2>
-
         </div>
 
         {/* Search */}
         <div className="bg-white rounded-2xl p-3 sm:p-4 shadow-sm mb-6">
-
           <div className="flex items-center gap-3 bg-[#F3EFFB] rounded-xl px-3 sm:px-4 py-3">
 
             <Search className="text-gray-500 shrink-0" size={20} />
@@ -147,12 +139,11 @@ function AdminBookings() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search customer or destination..."
+              placeholder="Search customer, package or destination..."
               className="bg-transparent outline-none w-full min-w-0 text-sm sm:text-base text-gray-700"
             />
 
           </div>
-
         </div>
 
         {/* Booking List */}
@@ -172,124 +163,129 @@ function AdminBookings() {
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
 
-            {filteredBookings.map((booking) => (
+            {filteredBookings.map((booking) => {
 
-              <div
-                key={booking._id}
-                className="w-full min-w-0 bg-white rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-lg transition"
-              >
+              const isPackage = Boolean(booking.package);
+              const bookingName = getBookingName(booking);
 
-                {/* Customer Details + Status */}
-                <div className="flex flex-wrap justify-between items-start gap-3">
+              return (
 
-                  <div className="min-w-0 flex-1">
+                <div
+                  key={booking._id}
+                  className="w-full min-w-0 bg-white rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-lg transition"
+                >
 
-                    <h2 className="text-lg sm:text-xl font-bold text-[#29205B] break-words">
-                      {booking.customerName}
-                    </h2>
+                  {/* Customer Details + Status */}
+                  <div className="flex flex-wrap justify-between items-start gap-3">
 
-                    <p className="text-sm text-gray-500 mt-1 break-all">
-                      {booking.email}
-                    </p>
+                    <div className="min-w-0 flex-1">
+
+                      <h2 className="text-lg sm:text-xl font-bold text-[#29205B] break-words">
+                        {booking.customerName}
+                      </h2>
+
+                      <p className="text-sm text-gray-500 mt-1 break-all">
+                        {booking.email}
+                      </p>
+
+                    </div>
+
+                    {/* Booking Status */}
+                    <div className="shrink-0 max-w-full">
+
+                      <select
+                        value={booking.status || "Pending"}
+                        onChange={(e) =>
+                          handleStatusChange(booking._id, e.target.value)
+                        }
+                        className={`px-3 py-2 rounded-lg text-sm font-semibold border outline-none cursor-pointer ${
+                          booking.status === "Pending"
+                            ? "bg-yellow-100 text-yellow-700 border-yellow-300"
+                            : booking.status === "Confirmed"
+                            ? "bg-green-100 text-green-700 border-green-300"
+                            : "bg-red-100 text-red-700 border-red-300"
+                        }`}
+                      >
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
+
+                    </div>
 
                   </div>
 
-                  {/* Booking Status */}
-                  <div className="shrink-0 max-w-full">
+                  <div className="border-t border-gray-100 my-4" />
 
-                    <select
-    value={booking.status || "Pending"}
-    onChange={(e) =>
-        handleStatusChange(booking._id, e.target.value)
-    }
-    className={`px-3 py-2 rounded-lg text-sm font-semibold border outline-none cursor-pointer
-        ${
-            booking.status === "Pending"
-                ? "bg-yellow-100 text-yellow-700 border-yellow-300"
-                : booking.status === "Confirmed"
-                ? "bg-green-100 text-green-700 border-green-300"
-                : "bg-red-100 text-red-700 border-red-300"
-        }`}
->
-    <option className="bg-yellow-100 text-yellow-700" value="Pending">
-        Pending
-    </option>
+                  {/* Package / Destination Name */}
+                  <p className="flex items-start gap-2 text-gray-600 mb-3 text-sm sm:text-base">
 
-    <option className="bg-green-100 text-green-700" value="Confirmed">
-        Confirmed
-    </option>
+                    {isPackage ? (
+                      <Package
+                        size={17}
+                        className="text-orange-500 shrink-0 mt-1"
+                      />
+                    ) : (
+                      <MapPin
+                        size={17}
+                        className="text-orange-500 shrink-0 mt-1"
+                      />
+                    )}
 
-    <option className="bg-red-100 text-red-700" value="Cancelled">
-        Cancelled
-    </option>
-</select>
+                    <span className="break-words min-w-0">
+                      {bookingName}
+                    </span>
+
+                  </p>
+
+                  {/* Travel Date */}
+                  <p className="flex items-center gap-2 text-gray-600 mb-3 text-sm sm:text-base">
+
+                    <CalendarDays
+                      size={17}
+                      className="text-orange-500 shrink-0"
+                    />
+
+                    <span>
+                      {booking.travelDate
+                        ? new Date(booking.travelDate).toLocaleDateString("en-IN")
+                        : "Date not available"}
+                    </span>
+
+                  </p>
+
+                  {/* Persons */}
+                  <p className="flex items-center gap-2 text-gray-600 mb-3 text-sm sm:text-base">
+
+                    <Users
+                      size={17}
+                      className="text-orange-500 shrink-0"
+                    />
+
+                    <span>
+                      {booking.persons} Persons
+                    </span>
+
+                  </p>
+
+                  {/* Total Price */}
+                  <div className="flex flex-wrap justify-between items-center gap-2 bg-[#F3EFFB] rounded-xl p-3 sm:p-4 mt-4">
+
+                    <span className="text-gray-600 font-medium text-sm sm:text-base">
+                      Total Price
+                    </span>
+
+                    <span className="text-[#E85D00] text-lg sm:text-xl font-bold">
+                      ₹{Number(booking.totalPrice).toLocaleString("en-IN")}
+                    </span>
 
                   </div>
 
                 </div>
 
-                <div className="border-t border-gray-100 my-4" />
+              );
 
-                {/* Destination */}
-                <p className="flex items-start gap-2 text-gray-600 mb-3 text-sm sm:text-base">
-
-                  <MapPin
-                    size={17}
-                    className="text-orange-500 shrink-0 mt-1"
-                  />
-
-                  <span className="break-words min-w-0">
-                    {booking.destination?.name || "Destination"}
-                  </span>
-
-                </p>
-
-                {/* Travel Date */}
-                <p className="flex items-center gap-2 text-gray-600 mb-3 text-sm sm:text-base">
-
-                  <CalendarDays
-                    size={17}
-                    className="text-orange-500 shrink-0"
-                  />
-
-                  <span>
-                    {booking.travelDate
-                      ? new Date(booking.travelDate).toLocaleDateString("en-IN")
-                      : "Date not available"}
-                  </span>
-
-                </p>
-
-                {/* Persons */}
-                <p className="flex items-center gap-2 text-gray-600 mb-3 text-sm sm:text-base">
-
-                  <Users
-                    size={17}
-                    className="text-orange-500 shrink-0"
-                  />
-
-                  <span>
-                    {booking.persons} Persons
-                  </span>
-
-                </p>
-
-                {/* Total Price */}
-                <div className="flex flex-wrap justify-between items-center gap-2 bg-[#F3EFFB] rounded-xl p-3 sm:p-4 mt-4">
-
-                  <span className="text-gray-600 font-medium text-sm sm:text-base">
-                    Total Price
-                  </span>
-
-                  <span className="text-[#E85D00] text-lg sm:text-xl font-bold">
-                    ₹{Number(booking.totalPrice).toLocaleString("en-IN")}
-                  </span>
-
-                </div>
-
-              </div>
-
-            ))}
+            })}
 
           </div>
 
